@@ -35,4 +35,7 @@ ndk-context = "0.1"
 opt-level = "s"
 lto = "thin"
 codegen-units = 1
-strip = true
+# Do not set `strip = true` here: dioxus-cli 0.7.2 calls its bundled
+# `rust-objcopy` without the toolchain's lib directory on PATH, so any strip
+# setting makes `dx build` fail with "Failed to strip binary". Stripping is not
+# required for the APK to run.
