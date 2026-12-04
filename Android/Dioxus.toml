@@ -1,0 +1,14 @@
+[application]
+# The CLI uses these files instead of its built-in Android templates.
+android_manifest = "android/AndroidManifest.xml"
+android_min_sdk_version = 24
+
+[bundle]
+identifier = "com.komenome.tubegrab"
+publisher = "komenome"
+category = "Utility"
+short_description = "A fast, lightweight YouTube downloader."
+long_description = """
+TubeGrab is a small, fast YouTube downloader for Android. Paste a link, pick a
+quality and save the video or audio track to your device.
+"""
