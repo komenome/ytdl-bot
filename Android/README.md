@@ -69,18 +69,19 @@ Set `ANDROID_HOME`, `ANDROID_NDK_HOME`/`NDK_HOME`, and `JAVA_HOME`, then:
 
 ```bash
 cd Android
-dx build --release --platform android
+dx build --release --platform android --target aarch64-linux-android
 ```
 
-The unsigned APK is written under
-`target/dx/tubegrab/release/android/app/build/outputs/apk/`.
+Passing `--target` is important: without it, dioxus-cli builds for the host
+architecture (usually `x86_64`), and the resulting APK will not run on a phone.
+The APK is written under `target/dx/tubegrab/release/android/app/build/outputs/apk/`.
 
 ### GitHub Actions
 
-`.github/workflows/android.yml` builds the APK on every push that touches
-`Android/`. Open the workflow run and download the **TubeGrab-apk** artifact.
-The release APK is debug-signed because no signing key is configured; install it
-with "Install unknown apps" enabled.
+`.github/workflows/android.yml` builds an `arm64-v8a` APK on every push that
+touches `Android/`. Open the workflow run and download the **TubeGrab-apk**
+artifact. No release signing key is configured, so the APK is debug-signed;
+install it with "Install unknown apps" enabled.
 
 ### Desktop check
 

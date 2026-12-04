@@ -75,7 +75,9 @@ jobs:
         run: cargo test --lib --no-default-features
 
       - name: Build APK
-        run: dx build --release --platform android
+        # Build for real phones (arm64-v8a). Without an explicit target, dx
+        # picks the runner's host architecture (x86_64), which phones cannot run.
+        run: dx build --release --platform android --target aarch64-linux-android
 
       - name: Collect APK
         run: |
@@ -85,6 +87,11 @@ jobs:
             find target/dx -maxdepth 6 -type d || true
             exit 1
           fi
+          unzip -l "$APK" | grep -q "lib/arm64-v8a/libdioxusmain.so" || {
+            echo "APK does not contain an arm64-v8a native library" >&2
+            unzip -l "$APK" | grep "lib/" >&2 || true
+            exit 1
+          }
           mkdir -p artifacts
           cp "$APK" artifacts/TubeGrab.apk
           ls -lh artifacts
